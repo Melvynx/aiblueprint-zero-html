@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <title>Vite App</title>
+
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #4f46e5;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-sizing: border-box;
+      }
+
+      .ios-header {
+        width: 100%;
+        height: 44px;
+        background: rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        box-sizing: border-box;
+        border-bottom: 0.5px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .ios-header-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .apple-logo {
+        color: white;
+        font-size: 16px;
+        font-weight: 400;
+      }
+
+      .header-name {
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.4px;
+      }
+
+      .ios-time {
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.4px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .profile-image {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .profile-info h1 {
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+        margin: 0 0 10px 0;
+      }
+
+      .profile-info h2 {
+        color: white;
+        margin: 0;
+        font-size: 16px;
+        font-weight: normal;
+      }
+
+      .links-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 300px;
+      }
+
+      .link-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        padding: 15px 20px;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .link-card i {
+        color: white;
+      }
+
+      .link-card:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ios-header">
+      <div class="ios-header-left">
+        <i class="fab fa-apple apple-logo"></i>
+        <span class="header-name">Melvyn</span>
+      </div>
+      <div class="ios-time" id="current-time">12:12:12</div>
+    </div>
+    <div class="main-content">
+      <div class="profile-header">
+        <img src="/me.png" alt="Melvyn Malherbe" class="profile-image" />
+        <div class="profile-info">
+          <h1>Melvyn Malherbe</h1>
+          <h2>SaaS Founder - AI Developer</h2>
+        </div>
+      </div>
+      <div class="links-container">
+        <a href="https://mlv.sh/linkedin" class="link-card">
+          <i class="fab fa-linkedin"></i>
+          Melvyn Malhebre
+        </a>
+        <a href="https://mlv.sh/x" class="link-card">
+          <i class="fab fa-x-twitter"></i>
+          @melvynxdev
+        </a>
+        <a href="https://mlv.sh/github" class="link-card">
+          <i class="fab fa-github"></i>
+          @melvynx
+        </a>
+        <a href="https://mlv.sh/email" class="link-card">
+          <i class="fas fa-envelope"></i>
+          help@melvynx.com
+        </a>
+      </div>
+    </div>
+    <script>
+      function updateTime() {
+        const now = new Date();
+        const time = now.toLocaleTimeString("fr-FR", {
+          hour12: false,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+        console.log("Updating time", time);
+        document.getElementById("current-time").textContent = time;
+      }
+
+      updateTime();
+      setInterval(updateTime, 1000);
+    </script>
+  </body>
+</html>
